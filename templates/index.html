@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI ML Predictor</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="background-animation">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+    <!-- Main Container -->
+
+    <div class="main-container">
+
+        <div class="card">
+
+            <h1>🤖 AI ML Predictor</h1>
+
+            <p class="subtitle">
+                Smart Prediction System Using Machine Learning
+            </p>
+
+            <!-- Form -->
+
+            <form action="/predict" method="POST">
+
+                <!-- Name -->
+
+                <div class="input-box">
+
+                    <input type="text"
+                    name="name"
+                    required>
+
+                    <label>Full Name</label>
+
+                </div>
+
+                <!-- Contact -->
+
+                <div class="input-box">
+
+                    <input type="text"
+                    name="contact"
+                    required>
+
+                    <label>Contact Number</label>
+
+                </div>
+
+                <!-- Rating -->
+
+                <div class="input-box">
+
+                    <input type="number"
+                    name="rating"
+                    required>
+
+                    <label>Rating</label>
+
+                </div>
+
+                <!-- Time -->
+
+                <div class="input-box">
+
+                    <input type="number"
+                    name="time"
+                    required>
+
+                    <label>Total Time</label>
+
+                </div>
+
+                <!-- Button -->
+
+                <button type="submit" class="btn">
+
+                    Predict Now 🚀
+
+                </button>
+
+            </form>
+
+            <!-- Result Box -->
+
+            <div class="result-box">
+
+                <h2>Prediction Result</h2>
+
+                <div class="prediction-text">
+
+                    {% if prediction %}
+
+                        {{ prediction }}
+
+                    {% else %}
+
+                        Waiting...
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

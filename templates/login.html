@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Login System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='login.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="bg-animation">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+    <!-- Login Container -->
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <h1>🤖 AI Login</h1>
+
+            <p>
+                Welcome Back To ML Prediction System
+            </p>
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+            <div class="error-box">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+            <!-- LOGIN FORM -->
+
+            <form action="/login_check" method="POST">
+
+                <!-- Username -->
+
+                <div class="input-box">
+
+                    <input type="text"
+                    name="username"
+                    required>
+
+                    <label>Username</label>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="input-box">
+
+                    <input type="password"
+                    name="password"
+                    required>
+
+                    <label>Password</label>
+
+                </div>
+
+                <!-- Button -->
+
+                <button type="submit" class="login-btn">
+
+                    Login 🚀
+
+                </button>
+
+            </form>
+
+            <!-- Footer -->
+
+            <div class="footer-text">
+
+                Secure AI Authentication System
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
